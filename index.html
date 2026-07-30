@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Tony Hosaroygard — Systems Administrator &amp; Automation Engineer</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Tony Hosaroygard — systems administrator and self-hosting engineer from Launceston, Tasmania. Linux/macOS automation, network & firewall administration, and a portfolio of shipped open-source tooling.">
+<meta name="description" content="Tony Hosaroygard — Systems Administrator at Timberlands Pacific, Launceston, Tasmania. 13+ years across systems administration, service delivery, and IT support, plus a portfolio of shipped open-source automation tooling.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🖥️</text></svg>">
 <style>
   :root{
@@ -72,6 +72,22 @@
   .proj-link a:hover{color:var(--blue-g);}
   .proj-desc{color:var(--dim);font-size:0.92rem;margin:0;}
 
+  .role-list{display:flex;flex-direction:column;gap:1.6rem;margin-top:0.6rem;}
+  .role{position:relative;padding-left:1.4rem;border-left:2px solid var(--border);}
+  .role.current{border-left-color:var(--green);}
+  .role-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.4rem 1rem;align-items:baseline;}
+  .role-title{font-weight:700;color:var(--text);font-size:1.05rem;}
+  .role-title .now{color:var(--green-g);font-family:ui-monospace,monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase;border:1px solid rgba(104,211,145,0.4);background:rgba(104,211,145,0.1);border-radius:5px;padding:0.1rem 0.45rem;margin-left:0.5rem;}
+  .role-dates{font-family:ui-monospace,monospace;font-size:0.78rem;color:var(--faint);white-space:nowrap;}
+  .role-meta{color:var(--dim);font-size:0.88rem;margin:0.15rem 0 0.7rem;}
+  .role-meta b{color:var(--blue-g);font-weight:600;}
+  .role p.role-intro{color:var(--dim);font-size:0.92rem;margin:0 0 0.7rem;}
+  .role p.role-sub{color:var(--text);font-size:0.84rem;font-weight:700;margin:0.9rem 0 0.4rem;letter-spacing:0.01em;}
+  ul.role-bullets{margin:0 0 0.3rem;padding-left:1.2rem;color:var(--dim);font-size:0.92rem;display:flex;flex-direction:column;gap:0.35rem;}
+  ul.role-bullets::marker{color:var(--blue);}
+  .role-stack{color:var(--dim);font-size:0.88rem;margin:0.6rem 0 0;}
+  .role-stack b{color:var(--text);font-weight:600;}
+
   .community-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;margin-top:0.5rem;}
   .community-card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.3rem;}
   .community-card b{color:var(--text);}
@@ -112,31 +128,188 @@
   <section id="summary">
     <p class="sec-label">Summary</p>
     <p class="lead">
-      Systems administrator who automates everything that can be automated, and ships the results in the
-      open. Comfortable end-to-end: Linux and macOS administration, Active Directory, Docker-based
-      self-hosting, and network/firewall configuration for Palo Alto and FortiGate — then the scripting and
-      tooling layered on top to make all of it repeatable. Core developer and moderator on
+      Systems Administrator at Timberlands Pacific with 13+ years across systems administration, service
+      delivery, and IT support — from hands-on infrastructure and virtualisation work to service-desk roles
+      supporting everyone from trauma counsellors to forestry scientists with PhDs. Comfortable end-to-end:
+      Windows and Linux server administration, Active Directory, virtualisation (Proxmox, VMware, Citrix),
+      and network/firewall configuration for Palo Alto and FortiGate — then the automation and tooling
+      layered on top to make all of it repeatable. Outside work, core developer and moderator on
       <a href="https://late.sh">late.sh</a>, a live multi-user SSH platform, where I design and build
-      <a href="https://hardlygospel.github.io/lateania-guide/">Lateania</a>, its persistent fantasy MUD.
-      Founder of <b style="color:var(--text);">Home</b>, an international Discord community of 50,000+
+      <a href="https://hardlygospel.github.io/lateania-guide/">Lateania</a>, its persistent fantasy MUD, and
+      founder of <b style="color:var(--text);">Home</b>, an international Discord community of 50,000+
       members run on plain common sense instead of heavy-handed moderation.
     </p>
+  </section>
+
+  <section id="experience">
+    <p class="sec-label">Experience</p>
+    <div class="role-list">
+
+      <div class="role current">
+        <div class="role-head">
+          <span class="role-title">Systems Administrator<span class="now">Present</span></span>
+          <span class="role-dates">Dec 2025 – Present · 8 mos</span>
+        </div>
+        <p class="role-meta"><b>Timberlands Pacific Pty Ltd</b> · Full-time · Launceston, Tasmania, Australia · On-site</p>
+        <p class="role-intro">
+          One of four in the ICT team at a forestry company operating across Tasmania, South Australia, and
+          Victoria, supporting 33 office staff and around 500 contractors working with SQL, LiDAR, yield
+          modelling, and silviculture tooling in the field. The users aren't typical office staff — most
+          hold PhDs or masters degrees in forestry or data science, and when something lands it's usually a
+          GIS pipeline, database connector, or application integration problem.
+        </p>
+        <p class="role-sub">Since joining as Systems Administrator:</p>
+        <ul class="role-bullets">
+          <li>Deployed a Proxmox VE 9 host from bare metal to begin the move off VMware: MPIO iSCSI to an HPE MSA 2060 SAN, trunked access to all VLANs, and a tested ESXi migration path proven on a production server</li>
+          <li>Built SQL Server 2025 on Windows Server 2025 to replace a 2014-era database server, ahead of migrating production workloads</li>
+          <li>Stood up Proxmox Backup Server alongside the existing Veeam stack</li>
+          <li>Hardened new Ubuntu VMs, including remediating the Palo Alto SSL inspection CA across the Linux estate</li>
+          <li>Rolled out Netdata for host-level monitoring on Linux</li>
+          <li>Took over Microsoft Tunnel VPN cold: renewed certs, found an MTU issue and a licensing gap silently breaking iOS auth, and handed it back working</li>
+          <li>Spent ~80 hours building a Wiki.js knowledge base: shared drives, stale docs, and tribal knowledge pulled into 23 pages the whole team works from</li>
+          <li>Staged an NPS server with FSLogix as groundwork for MFA on the RDS gateway</li>
+        </ul>
+        <p class="role-stack">
+          <b>Day-to-day, full stack:</b> purchasing decisions and stakeholder engagement · Active Directory ·
+          Microsoft 365, Intune &amp; Entra ID · an eight-server RDS farm · Palo Alto firewalls with SSL
+          inspection · Juniper switching · Ubiquiti wireless · CrowdStrike MDR · Veeam · eG Enterprise ·
+          phpIPAM — plus the application estate on top: FIPS, GeoMaster, ESRI, GitLab, Kypera, Shiny, and the
+          MSSQL/PostgreSQL databases behind them.
+        </p>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <span class="role-title">Service Desk Analyst (WWvP)</span>
+          <span class="role-dates">Apr 2025 – Dec 2025 · 9 mos</span>
+        </div>
+        <p class="role-meta"><b>Department of Health, Tasmania</b> · Contract · Launceston, Tasmania, Australia · Remote</p>
+        <p class="role-intro">
+          A between-jobs contract after redundancy — IT infrastructure and support management while the
+          Timberlands Pacific role came together.
+        </p>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <span class="role-title">Senior Service Desk Analyst (NV1)</span>
+          <span class="role-dates">Apr 2022 – Apr 2025 · 3 yrs 1 mo</span>
+        </div>
+        <p class="role-meta"><b>Telstra Health</b> · Full-time · Sydney, New South Wales, Australia · Remote</p>
+        <p class="role-intro">
+          Service desk analyst on the 1800RESPECT SDA under a new government-awarded contract, joining in
+          pre-production to onboard hundreds of specialist trauma counsellors against a four-week deadline —
+          working closely with DVConnect, Save the Children Australia, and Marninwarntikura Women's Resource
+          Centre throughout. The users are trauma counsellors supporting some of society's most vulnerable
+          people; many aren't technical, and the focus was patient, practical support that got them back to
+          their callers quickly.
+        </p>
+        <p class="role-sub">The role involved:</p>
+        <ul class="role-bullets">
+          <li>Onboarding therapists alongside clinical leads, in person across Australia and over Teams</li>
+          <li>Hosting training sessions for colleagues and staff from other departments</li>
+          <li>Helping lay the foundations of the Jira ticketing system ahead of go-live</li>
+          <li>Enabling and supporting staff across Genesys, Acorn LMS, Salesforce, and Azure inside a strictly locked-down, ISM-compliant (March 2022) SOE</li>
+          <li>All hands on deck in an autonomous WFH environment, with every level of the business pulling together to land the contract</li>
+        </ul>
+        <p class="role-intro">
+          Alongside 1800RESPECT, sat on the National Cancer Screening Register service desk in quieter
+          periods — mainly assigning tickets to clinical leads and user administration through Active
+          Directory.
+        </p>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <span class="role-title">Information Technology Specialist</span>
+          <span class="role-dates">May 2021 – Feb 2022 · 10 mos</span>
+        </div>
+        <p class="role-meta"><b>Bingo Australia</b> · Full-time · Sydney, New South Wales, Australia</p>
+        <p class="role-intro">
+          Supported Bingo Australia's proprietary PlayMate bingo tablets and the Ubiquiti UniFi network and
+          firewall infrastructure behind them. A family-run business, so the role had no fixed edges —
+          highly technical work one day, hands-on operational work the next.
+        </p>
+        <p class="role-sub">Technical side:</p>
+        <ul class="role-bullets">
+          <li>Supported the PlayMate tablet fleet end to end: provisioning, imaging, troubleshooting, and getting failed units back into circulation</li>
+          <li>Built improved SOE images for the tablets, cutting setup time and making the fleet more consistent and easier to support</li>
+          <li>Configured and maintained the UniFi network and firewall the devices depended on</li>
+        </ul>
+        <p class="role-sub">Operational side:</p>
+        <ul class="role-bullets">
+          <li>Warehousing duties, including unloading cargo containers</li>
+          <li>As the business contracted and staff were let go, took on freight coordination, customer service, and sales alongside the technical work</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <span class="role-title">Vacation Rental Owner</span>
+          <span class="role-dates">Jun 2016 – May 2019 · 3 yrs</span>
+        </div>
+        <p class="role-meta"><b>Airbnb</b> · Part-time · Katoomba, New South Wales, Australia</p>
+        <p class="role-intro">
+          Ran an Airbnb out of my own home in Katoomba — the highest-rated listing in the area. Earned
+          Superhost status at the first eligible review cycle and held it continuously from then on, which
+          demands sustained 5-star ratings across every hospitality category, a near-perfect response rate,
+          and effectively zero cancellations.
+        </p>
+        <ul class="role-bullets">
+          <li>Managed the full booking lifecycle: enquiries, pricing, calendar management, and liaising with guests domestically and from overseas</li>
+          <li>Welcomed guests from all over the world, often across language barriers and cultural differences, adapting hosting style to suit</li>
+          <li>Ran tours of the area, organised meals, and hosted from my own home</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <span class="role-title">System Engineer</span>
+          <span class="role-dates">Nov 2012 – Jan 2014 · 1 yr 3 mos</span>
+        </div>
+        <p class="role-meta"><b>iNova Pharmaceuticals</b> (A Valeant Company) · Full-time · Chatswood, New South Wales, Australia</p>
+        <p class="role-intro">
+          Client-facing and remote support covering 3,000+ users across Australasia, Singapore, and the
+          Philippines, in a local team of three across three domains and a mixed Exchange, Domino, and
+          SBS + Samba environment.
+        </p>
+        <p class="role-sub">Day-to-day support and configuration across:</p>
+        <ul class="role-bullets">
+          <li>Active Directory, Exchange, and Windows Server 2003 through 2012</li>
+          <li>Lotus Notes and Domino Administrator</li>
+          <li>SCCM and SCOM</li>
+          <li>VMware vSphere and Citrix</li>
+          <li>Tivoli, ShadowProtect, Altiris, SAP, BIMS, GL, Symantec Endpoint Protection, MessageLabs, and remote tooling (RDP, VNC)</li>
+        </ul>
+        <p class="role-sub">Key responsibilities:</p>
+        <ul class="role-bullets">
+          <li>Introduced Symantec Endpoint Protection to iNova, then ran it ongoing — keeping endpoints current across Sydney and Singapore, managing renewals, and running proof-of-concept work directly with the licensor</li>
+          <li>Deployed and maintained Symantec Mobile Management across the company's mobile fleet</li>
+          <li>Jointly owned the iNova SOE: building and testing Windows 7 and 8 images with compliance and cross-platform interoperability in mind, deployed via Altiris, PXE, and Symantec Ghost</li>
+        </ul>
+      </div>
+
+    </div>
   </section>
 
   <section id="skills">
     <p class="sec-label">Core Skills</p>
     <div class="skill-grid">
       <div class="skill-cat">
-        <b>Systems &amp; Infrastructure</b>
-        <p>Linux (Arch, Ubuntu, Debian) &amp; macOS administration, Active Directory, Docker &amp; self-hosted service stacks, reverse proxies and tunneling (Cloudflare, Xray/VLESS, WebSocket tunnels)</p>
+        <b>Systems &amp; Virtualisation</b>
+        <p>Windows Server (2003–2025) &amp; Linux (Arch, Ubuntu, Debian) administration, Active Directory, Microsoft 365/Intune/Entra ID, Proxmox VE &amp; Backup Server, VMware vSphere, Citrix, RDS farms, SCCM/SCOM</p>
       </div>
       <div class="skill-cat">
         <b>Networking &amp; Security</b>
-        <p>Palo Alto &amp; FortiGate firewall configuration, VPN/tunnel architecture, privacy-hardened self-hosting, Azure infrastructure fundamentals</p>
+        <p>Palo Alto &amp; FortiGate firewalls with SSL inspection, Juniper switching, Ubiquiti wireless, CrowdStrike MDR, VPN/tunnel architecture (Microsoft Tunnel, Cloudflare, Xray/VLESS), Azure infrastructure fundamentals</p>
       </div>
       <div class="skill-cat">
         <b>Automation &amp; Scripting</b>
-        <p>Bash/shell as a daily driver, Python, growing depth in Rust, CLI tool design, workflow automation</p>
+        <p>Bash/shell as a daily driver, Python, growing depth in Rust, CLI tool design, workflow automation, Docker &amp; self-hosted service stacks</p>
+      </div>
+      <div class="skill-cat">
+        <b>Service Delivery &amp; Support</b>
+        <p>Service desk leadership under ISM-compliant SOEs, Jira/Genesys/Salesforce, Veeam &amp; Proxmox Backup, eG Enterprise &amp; Netdata monitoring, stakeholder engagement and purchasing</p>
       </div>
       <div class="skill-cat">
         <b>Community &amp; Leadership</b>
