@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tony Hosaroygard — Systems Administrator &amp; Automation Engineer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tony Hosaroygard — systems administrator and self-hosting engineer from Launceston, Tasmania. Linux/macOS automation, network & firewall administration, and a portfolio of shipped open-source tooling.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🖥️</text></svg>">
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:      #0a0d12;
+    --bg-1:    #111720;
+    --bg-2:    #19212c;
+    --bg-card: #1c2533;
+    --border:  #2a3547;
+    --border-s:#3d5068;
+    --text:    #dde4ee;
+    --dim:     #7a8ea8;
+    --faint:   #4a5d75;
+    --blue:    #63b3ed;
+    --blue-g:  #90cdf4;
+    --green:   #68d391;
+    --green-g: #9ae6b4;
+    --amber:   #f6ad55;
+    --purple:  #b794f4;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;
+  }
+  a{color:var(--blue);text-decoration:none;}
+  a:hover{color:var(--blue-g);text-decoration:underline;}
+  code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:0.9em;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 2rem;}
+  ::selection{background:var(--blue);color:#071018;}
+
+  header.top{padding:3.5rem 0 2.5rem;border-bottom:1px solid var(--border);}
+  .top-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;}
+  h1{font-size:clamp(2.1rem,5vw,2.9rem);font-weight:800;margin:0 0 0.3rem;letter-spacing:-0.02em;
+     background:linear-gradient(140deg,var(--text) 0%,var(--blue-g) 60%,var(--green-g) 100%);
+     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .role{font-size:1.15rem;color:var(--dim);margin:0;}
+  .loc{font-family:ui-monospace,monospace;font-size:0.82rem;color:var(--faint);margin-top:0.4rem;}
+  .top-links{display:flex;flex-wrap:wrap;gap:0.6rem;}
+  .top-links a{
+    font-family:ui-monospace,monospace;font-size:0.78rem;padding:0.4rem 0.85rem;border:1px solid var(--border-s);
+    border-radius:20px;color:var(--text);white-space:nowrap;
+  }
+  .top-links a:hover{border-color:var(--blue);color:var(--blue-g);text-decoration:none;}
+
+  section{padding:2.6rem 0;border-bottom:1px solid var(--border);}
+  section:last-of-type{border-bottom:none;}
+  .sec-label{font-family:ui-monospace,monospace;font-size:0.74rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--purple);margin:0 0 1rem;}
+  p.lead{color:var(--dim);font-size:1.04rem;max-width:700px;}
+
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.4rem;margin-top:0.4rem;}
+  .skill-cat b{display:block;color:var(--text);font-size:0.92rem;margin-bottom:0.4rem;}
+  .skill-cat p{color:var(--dim);font-size:0.88rem;margin:0;}
+
+  .proj-list{display:grid;gap:1rem;margin-top:0.5rem;}
+  .proj{
+    background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.3rem;
+    display:flex;flex-direction:column;gap:0.3rem;
+  }
+  .proj-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;}
+  .proj-name{font-weight:700;color:var(--text);font-size:1rem;}
+  .proj-link{font-family:ui-monospace,monospace;font-size:0.76rem;color:var(--faint);}
+  .proj-link a{color:var(--faint);}
+  .proj-link a:hover{color:var(--blue-g);}
+  .proj-desc{color:var(--dim);font-size:0.92rem;margin:0;}
+
+  .community-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;margin-top:0.5rem;}
+  .community-card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.3rem;}
+  .community-card b{color:var(--text);}
+  .community-card p{color:var(--dim);font-size:0.92rem;margin:0.35rem 0 0;}
+
+  footer{padding:3rem 0 4rem;text-align:center;}
+  footer p{color:var(--faint);font-size:0.85rem;}
+  footer .foot-links a{margin:0 0.6rem;font-size:0.85rem;}
+
+  @media print{
+    body{background:#fff;color:#111;}
+    header.top,section{border-color:#ddd;}
+    h1{-webkit-text-fill-color:#111;background:none;}
+    .top-links,footer{display:none;}
+    .proj,.community-card{background:#fafafa;border-color:#ddd;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <h1>Tony Hosaroygard</h1>
+        <p class="role">Systems Administrator &amp; Self-Hosting / Automation Engineer</p>
+        <p class="loc">Launceston, Tasmania, Australia</p>
+      </div>
+      <div class="top-links">
+        <a href="https://www.linkedin.com/in/tonyharrisson/">LinkedIn ↗</a>
+        <a href="https://github.com/hardlygospel">GitHub ↗</a>
+        <a href="links.html">Links ↗</a>
+        <a href="mailto:tasmaniamate@gmail.com">Email</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="summary">
+    <p class="sec-label">Summary</p>
+    <p class="lead">
+      Systems administrator who automates everything that can be automated, and ships the results in the
+      open. Comfortable end-to-end: Linux and macOS administration, Active Directory, Docker-based
+      self-hosting, and network/firewall configuration for Palo Alto and FortiGate — then the scripting and
+      tooling layered on top to make all of it repeatable. Core developer and moderator on
+      <a href="https://late.sh">late.sh</a>, a live multi-user SSH platform, where I design and build
+      <a href="https://hardlygospel.github.io/lateania-guide/">Lateania</a>, its persistent fantasy MUD.
+      Founder of <b style="color:var(--text);">Home</b>, an international Discord community of 50,000+
+      members run on plain common sense instead of heavy-handed moderation.
+    </p>
+  </section>
+
+  <section id="skills">
+    <p class="sec-label">Core Skills</p>
+    <div class="skill-grid">
+      <div class="skill-cat">
+        <b>Systems &amp; Infrastructure</b>
+        <p>Linux (Arch, Ubuntu, Debian) &amp; macOS administration, Active Directory, Docker &amp; self-hosted service stacks, reverse proxies and tunneling (Cloudflare, Xray/VLESS, WebSocket tunnels)</p>
+      </div>
+      <div class="skill-cat">
+        <b>Networking &amp; Security</b>
+        <p>Palo Alto &amp; FortiGate firewall configuration, VPN/tunnel architecture, privacy-hardened self-hosting, Azure infrastructure fundamentals</p>
+      </div>
+      <div class="skill-cat">
+        <b>Automation &amp; Scripting</b>
+        <p>Bash/shell as a daily driver, Python, growing depth in Rust, CLI tool design, workflow automation</p>
+      </div>
+      <div class="skill-cat">
+        <b>Community &amp; Leadership</b>
+        <p>Founded and run a 50,000+ member Discord community; core developer &amp; moderator on a live SSH platform serving real concurrent users</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="sec-label">Selected Projects</p>
+    <p class="lead">All personally designed and built — full source on <a href="https://github.com/hardlygospel">GitHub</a>.</p>
+    <div class="proj-list">
+
+      <div class="proj">
+        <div class="proj-head"><span class="proj-name">Lateania</span><span class="proj-link"><a href="https://hardlygospel.github.io/lateania-guide/">guide ↗</a></span></div>
+        <p class="proj-desc">An 8,500+ room persistent fantasy MUD built inside late.sh: 17 classes, 100 character levels, a full gather-to-legendary crafting economy, taming and rideable mounts, and a live procedurally-rendered world map.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><span class="proj-name">Tony's SysKnife</span><span class="proj-link"><a href="https://github.com/hardlygospel/tonys-sysknife">repo ↗</a></span></div>
+        <p class="proj-desc">All-in-one sysadmin tool spanning 10 modules — Active Directory, Azure, live process/log monitoring in a btop-style dashboard, and HTML reporting. Cross-platform.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><span class="proj-name">WorkSafe AI</span><span class="proj-link"><a href="https://github.com/hardlygospel/worksafe-ai">repo ↗</a></span></div>
+        <p class="proj-desc">A private local AI assistant, 100% offline, no API keys, no data leaving the machine — powered by Ollama, cross-platform.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><span class="proj-name">Firewall Generator</span><span class="proj-link"><a href="https://hardlygospel.github.io/firewall-generator/">live ↗</a></span></div>
+        <p class="proj-desc">Instant Palo Alto and FortiGate CLI generation — address objects, rules, IPsec, troubleshooting — entirely client-side, nothing leaves the browser.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><span class="proj-name">Xray Reality Proxy &amp; Home Proxy Tunnel</span><span class="proj-link"><a href="https://github.com/hardlygospel/xray-reality-proxy">repo ↗</a></span></div>
+        <p class="proj-desc">VLESS + Reality proxy deployment, and a Cloudflare-tunneled reverse HTTPS proxy for browsing home infrastructure from anywhere — private, self-hosted, censorship-resistant.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><span class="proj-name">BashQuest</span><span class="proj-link"><a href="https://github.com/hardlygospel/bashquest">repo ↗</a></span></div>
+        <p class="proj-desc">An interactive terminal game teaching Linux and Bash across 8 levels — tar, grep, awk, sed, networking, scripting — with lives, XP, and a leaderboard. Pure Bash.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><span class="proj-name">Jellyfin Mediastack</span><span class="proj-link"><a href="https://github.com/hardlygospel/jellyfin-mediastack">repo ↗</a></span></div>
+        <p class="proj-desc">A complete self-hosted media automation stack — Radarr, Sonarr, Prowlarr, qBittorrent, and Jellyseerr — containerised and reproducible.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><span class="proj-name">Azure Training Guide</span><span class="proj-link"><a href="https://hardlygospel.github.io/azure-training/">live ↗</a></span></div>
+        <p class="proj-desc">A quick-reference study guide covering AZ-900 and AZ-801 topics — cloud concepts, networking, compute, storage, identity, and monitoring.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="community">
+    <p class="sec-label">Community</p>
+    <div class="community-grid">
+      <div class="community-card">
+        <b>Home — Founder</b>
+        <p>An international Discord community of 50,000+ members, built around common sense rather than heavy-handed moderation.</p>
+      </div>
+      <div class="community-card">
+        <b>late.sh — Core Developer &amp; Moderator</b>
+        <p>A cozy SSH terminal clubhouse for developers — chat, lofi radio, and casual games, reachable with nothing but <code>ssh late.sh</code>. I build and maintain Lateania, its flagship door game.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Everything above is real, shipped, and on GitHub — every link goes to working source or a live page.</p>
+    <div class="foot-links">
+      <a href="https://www.linkedin.com/in/tonyharrisson/">LinkedIn</a>
+      <a href="https://github.com/hardlygospel">GitHub</a>
+      <a href="https://hardlygospel.github.io">hardlygospel.github.io</a>
+      <a href="links.html">Links</a>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
