@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Tony Hosaroygard: Systems Administrator &amp; Automation Engineer</title>
+<title>Tony Hosaroygard: Systems Administrator</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Tony Hosaroygard: Systems Administrator at Timberlands Pacific, Launceston, Tasmania. 25 years across systems administration, service delivery, and IT support, plus a portfolio of shipped open-source automation tooling.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🖥️</text></svg>">
@@ -15,94 +15,138 @@
     --bg-card: #1c2533;
     --border:  #2a3547;
     --border-s:#3d5068;
-    --text:    #dde4ee;
-    --dim:     #7a8ea8;
-    --faint:   #4a5d75;
-    --blue:    #63b3ed;
-    --blue-g:  #90cdf4;
-    --green:   #68d391;
-    --green-g: #9ae6b4;
+    --text:    #e6ebf4;
+    --dim:     #a3b3cb;
+    --faint:   #61748f;
+    --blue:    #7cc0f5;
+    --blue-g:  #a6d5f8;
+    --green:   #7fe0a4;
+    --green-g: #a9ecc2;
     --amber:   #f6ad55;
-    --purple:  #b794f4;
+    --purple:  #c3a6f7;
   }
   *,*::before,*::after{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
-    background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;
+    margin:0;padding:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.7;font-size:16px;
+    -webkit-font-smoothing:antialiased;
   }
   a{color:var(--blue);text-decoration:none;}
   a:hover{color:var(--blue-g);text-decoration:underline;}
-  code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:0.9em;}
+  code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:0.9em;color:var(--blue-g);}
   .wrap{max-width:880px;margin:0 auto;padding:0 2rem;}
   ::selection{background:var(--blue);color:#071018;}
 
+  /* Header */
   header.top{padding:3.5rem 0 2.5rem;border-bottom:1px solid var(--border);}
   .top-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;}
-  h1{font-size:clamp(2.1rem,5vw,2.9rem);font-weight:800;margin:0 0 0.3rem;letter-spacing:-0.02em;
-     background:linear-gradient(140deg,var(--text) 0%,var(--blue-g) 60%,var(--green-g) 100%);
-     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-  .role{font-size:1.15rem;color:var(--dim);margin:0;}
-  .loc{font-family:ui-monospace,monospace;font-size:0.82rem;color:var(--faint);margin-top:0.4rem;}
+  h1{
+    font-size:clamp(2.1rem,5vw,2.8rem);font-weight:800;margin:0 0 0.35rem;letter-spacing:-0.02em;
+    background:linear-gradient(120deg,var(--text),var(--blue-g));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .subtitle{font-size:1.12rem;color:var(--dim);margin:0;font-weight:500;}
+  .loc{font-family:ui-monospace,monospace;font-size:0.82rem;color:var(--faint);margin-top:0.5rem;}
   .top-links{display:flex;flex-wrap:wrap;gap:0.6rem;}
   .top-links a{
-    font-family:ui-monospace,monospace;font-size:0.78rem;padding:0.4rem 0.85rem;border:1px solid var(--border-s);
-    border-radius:20px;color:var(--text);white-space:nowrap;
+    font-family:ui-monospace,monospace;font-size:0.78rem;padding:0.42rem 0.9rem;
+    border:1px solid var(--border-s);border-radius:20px;color:var(--text);white-space:nowrap;
   }
   .top-links a:hover{border-color:var(--blue);color:var(--blue-g);text-decoration:none;}
 
-  section{padding:2.6rem 0;border-bottom:1px solid var(--border);}
+  /* Sections */
+  section{padding:2.8rem 0;border-bottom:1px solid var(--border);scroll-margin-top:1rem;}
   section:last-of-type{border-bottom:none;}
-  .sec-label{font-family:ui-monospace,monospace;font-size:0.74rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--purple);margin:0 0 1rem;}
-  p.lead{color:var(--dim);font-size:1.04rem;max-width:700px;}
+  .sec-label{
+    font-family:ui-monospace,monospace;font-size:0.74rem;letter-spacing:0.18em;
+    text-transform:uppercase;color:var(--purple);margin:0 0 1.2rem;
+  }
 
-  .skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.4rem;margin-top:0.4rem;}
-  .skill-cat b{display:block;color:var(--text);font-size:0.92rem;margin-bottom:0.4rem;}
-  .skill-cat p{color:var(--dim);font-size:0.88rem;margin:0;}
+  /* Summary */
+  p.lead{color:var(--text);font-size:1.05rem;line-height:1.75;max-width:68ch;margin:0 0 1rem;}
+  p.lead:last-child{margin-bottom:0;}
+  ul.lead-bullets{
+    margin:0.9rem 0 1rem;padding-left:1.25rem;max-width:68ch;
+    display:flex;flex-direction:column;gap:0.4rem;color:var(--text);font-size:1.02rem;
+  }
+  ul.lead-bullets li::marker{color:var(--blue);}
 
+  /* Skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5rem;margin-top:0.4rem;}
+  .skill-cat b{display:block;color:var(--text);font-size:0.95rem;margin-bottom:0.55rem;}
+  .tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+  .tags span{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:0.75rem;
+    padding:0.3rem 0.6rem;background:var(--bg-2);border:1px solid var(--border);
+    border-radius:6px;color:var(--dim);
+  }
+
+  /* Projects */
   .proj-list{display:grid;gap:1rem;margin-top:0.5rem;}
   .proj{
     background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.3rem;
-    display:flex;flex-direction:column;gap:0.3rem;
+    display:flex;flex-direction:column;gap:0.35rem;
   }
+  .proj:hover{border-color:var(--border-s);}
   .proj-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;}
   .proj-name{font-weight:700;color:var(--text);font-size:1rem;}
   .proj-link{font-family:ui-monospace,monospace;font-size:0.76rem;color:var(--faint);}
   .proj-link a{color:var(--faint);}
   .proj-link a:hover{color:var(--blue-g);}
-  .proj-desc{color:var(--dim);font-size:0.92rem;margin:0;}
+  .proj-desc{color:var(--dim);font-size:0.92rem;margin:0;line-height:1.6;}
 
-  .role-list{display:flex;flex-direction:column;gap:1.6rem;margin-top:0.6rem;}
+  /* Experience */
+  .role-list{display:flex;flex-direction:column;gap:1.8rem;margin-top:0.6rem;}
   .role{position:relative;padding-left:1.4rem;border-left:2px solid var(--border);}
   .role.current{border-left-color:var(--green);}
   .role-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.4rem 1rem;align-items:baseline;}
   .role-title{font-weight:700;color:var(--text);font-size:1.05rem;}
-  .role-title .now{color:var(--green-g);font-family:ui-monospace,monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase;border:1px solid rgba(104,211,145,0.4);background:rgba(104,211,145,0.1);border-radius:5px;padding:0.1rem 0.45rem;margin-left:0.5rem;}
+  .role-title .now{
+    color:var(--green-g);font-family:ui-monospace,monospace;font-size:0.68rem;letter-spacing:0.05em;
+    text-transform:uppercase;border:1px solid rgba(127,224,164,0.4);background:rgba(127,224,164,0.1);
+    border-radius:5px;padding:0.1rem 0.45rem;margin-left:0.5rem;
+  }
   .role-dates{font-family:ui-monospace,monospace;font-size:0.78rem;color:var(--faint);white-space:nowrap;}
-  .role-meta{color:var(--dim);font-size:0.88rem;margin:0.15rem 0 0.7rem;}
+  .role-meta{color:var(--dim);font-size:0.88rem;margin:0.2rem 0 0.7rem;}
   .role-meta b{color:var(--blue-g);font-weight:600;}
-  .role p.role-intro{color:var(--dim);font-size:0.92rem;margin:0 0 0.7rem;}
-  .role p.role-sub{color:var(--text);font-size:0.84rem;font-weight:700;margin:0.9rem 0 0.4rem;letter-spacing:0.01em;}
-  ul.role-bullets{margin:0 0 0.3rem;padding-left:1.2rem;color:var(--dim);font-size:0.92rem;display:flex;flex-direction:column;gap:0.35rem;}
-  ul.role-bullets::marker{color:var(--blue);}
-  .role-stack{color:var(--dim);font-size:0.88rem;margin:0.6rem 0 0;}
-  .role-stack b{color:var(--text);font-weight:600;}
+  .role p.role-intro{color:var(--dim);font-size:0.92rem;line-height:1.65;margin:0 0 0.7rem;}
+  .role p.role-sub{color:var(--text);font-size:0.82rem;font-weight:700;margin:0.9rem 0 0.4rem;text-transform:uppercase;letter-spacing:0.06em;}
+  ul.role-bullets{
+    margin:0 0 0.3rem;padding-left:1.2rem;color:var(--dim);font-size:0.92rem;line-height:1.6;
+    display:flex;flex-direction:column;gap:0.4rem;
+  }
+  ul.role-bullets li::marker{color:var(--blue);}
 
+  /* Community */
   .community-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;margin-top:0.5rem;}
   .community-card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.3rem;}
   .community-card b{color:var(--text);}
-  .community-card p{color:var(--dim);font-size:0.92rem;margin:0.35rem 0 0;}
+  .community-card p{color:var(--dim);font-size:0.92rem;margin:0.4rem 0 0;line-height:1.6;}
 
+  /* Footer */
   footer{padding:3rem 0 4rem;text-align:center;}
   footer p{color:var(--faint);font-size:0.85rem;}
+  footer .foot-links{margin-top:0.6rem;}
   footer .foot-links a{margin:0 0.6rem;font-size:0.85rem;}
 
   @media print{
-    body{background:#fff;color:#111;}
-    header.top,section{border-color:#ddd;}
+    :root{
+      --bg:#fff;--bg-1:#fff;--bg-2:#f1f1f1;--bg-card:#fafafa;
+      --border:#ccc;--border-s:#bbb;--text:#111;--dim:#333;--faint:#555;
+      --blue:#0b57a4;--blue-g:#0b57a4;--purple:#5a3ca8;--green:#1a7f4b;
+    }
+    body{background:#fff;color:#111;font-size:10.5pt;line-height:1.5;}
+    .wrap{max-width:none;padding:0;}
+    header.top{padding:0 0 1rem;}
+    section{padding:1rem 0;page-break-inside:avoid;}
     h1{-webkit-text-fill-color:#111;background:none;}
-    .top-links,footer{display:none;}
-    .proj,.community-card{background:#fafafa;border-color:#ddd;}
+    .top-links,footer .foot-links{display:none;}
+    a{color:#111;text-decoration:none;}
+    .tags span{background:#f1f1f1;border-color:#ccc;color:#333;}
+    .proj,.community-card{background:#fafafa;border-color:#ccc;}
+    .role{border-left-color:#ccc;}
   }
 </style>
 </head>
@@ -113,7 +157,7 @@
     <div class="top-row">
       <div>
         <h1>Tony Hosaroygard</h1>
-        <p class="role">Systems Administrator &amp; Self-Hosting / Automation Engineer</p>
+        <p class="subtitle">Systems Administrator &amp; Automation Engineer</p>
         <p class="loc">Launceston, Tasmania, Australia</p>
       </div>
       <div class="top-links">
@@ -128,17 +172,24 @@
   <section id="summary">
     <p class="sec-label">Summary</p>
     <p class="lead">
-      Systems Administrator at Timberlands Pacific with 25 years across systems administration, service
-      delivery, and IT support, from hands-on infrastructure and virtualisation work to service-desk roles
-      supporting everyone from trauma counsellors to forestry scientists with PhDs. Comfortable end-to-end:
-      Windows and Linux server administration, Active Directory, virtualisation (Proxmox, VMware, Citrix),
-      and network/firewall configuration for Palo Alto and FortiGate, then the automation and tooling
-      layered on top to make all of it repeatable. Outside work, core developer and moderator on
-      <a href="https://late.sh">late.sh</a>, a live multi-user SSH platform, where I design and build
-      <a href="https://hardlygospel.github.io/lateania-guide/">Lateania</a>, its persistent fantasy MUD, and
-      founder of several international Discord communities totaling 80,000+ members, including
-      <a href="https://latenight.gg"><b style="color:var(--text);">Home</b></a>, run on plain common sense
-      instead of heavy-handed moderation.
+      Systems Administrator at Timberlands Pacific in Launceston, with 25 years across systems
+      administration, service delivery, and IT support. The work has run from hands-on infrastructure
+      and virtualisation through to service-desk roles supporting users as varied as trauma counsellors
+      and forestry scientists.
+    </p>
+    <p class="lead">Day-to-day work spans:</p>
+    <ul class="lead-bullets">
+      <li>Windows and Linux server administration, and Active Directory</li>
+      <li>Virtualisation on Proxmox, VMware, and Citrix</li>
+      <li>Network and firewall configuration for Palo Alto and FortiGate</li>
+      <li>The automation and tooling that keeps the environment repeatable</li>
+    </ul>
+    <p class="lead">
+      Outside work, I am a core developer and moderator on <a href="https://late.sh">late.sh</a>, a live
+      multi-user SSH platform, where I design and build
+      <a href="https://hardlygospel.github.io/lateania-guide/">Lateania</a>, its persistent fantasy MUD.
+      I have also founded several international Discord communities totalling more than 80,000 members,
+      among them <a href="https://latenight.gg">Home</a>.
     </p>
   </section>
 
@@ -149,34 +200,36 @@
       <div class="role current">
         <div class="role-head">
           <span class="role-title">Systems Administrator<span class="now">Present</span></span>
-          <span class="role-dates">Dec 2025 – Present · 8 mos</span>
+          <span class="role-dates">Dec 2025 – Present · 9 mos</span>
         </div>
-        <p class="role-meta"><b>Timberlands Pacific Pty Ltd</b> · Full-time · Launceston, Tasmania, Australia · On-site</p>
+        <p class="role-meta"><b>Timberlands Pacific Pty Ltd</b> · Full-time · Launceston, Tasmania · On-site</p>
         <p class="role-intro">
-          One of four in the ICT team at a forestry company operating across Tasmania, South Australia, and
-          Victoria, supporting 33 office staff and around 500 contractors working with SQL, LiDAR, yield
-          modelling, and silviculture tooling in the field. The users aren't typical office staff. Most
-          hold PhDs or masters degrees in forestry or data science, and when something lands it's usually a
-          GIS pipeline, database connector, or application integration problem.
+          One of four in the ICT team at a forestry company operating across Tasmania, South Australia,
+          and Victoria, supporting 33 office staff and around 500 field contractors. Most users hold PhDs
+          or masters degrees in forestry or data science, so the work that lands is usually a GIS
+          pipeline, database connector, or application integration problem rather than a routine
+          helpdesk ticket.
         </p>
-        <p class="role-sub">Since joining as Systems Administrator:</p>
+        <p class="role-sub">Delivered since joining</p>
         <ul class="role-bullets">
           <li>Deployed a Proxmox VE 9 host from bare metal to begin the move off VMware: MPIO iSCSI to an HPE MSA 2060 SAN, trunked access to all VLANs, and a tested ESXi migration path proven on a production server</li>
           <li>Built SQL Server 2025 on Windows Server 2025 to replace a 2014-era database server, ahead of migrating production workloads</li>
           <li>Stood up Proxmox Backup Server alongside the existing Veeam stack</li>
           <li>Hardened new Ubuntu VMs, including remediating the Palo Alto SSL inspection CA across the Linux estate</li>
           <li>Rolled out Netdata for host-level monitoring on Linux</li>
-          <li>Took over Microsoft Tunnel VPN cold: renewed certs, found an MTU issue and a licensing gap silently breaking iOS auth, and handed it back working</li>
-          <li>Spent ~80 hours building a Wiki.js knowledge base: shared drives, stale docs, and tribal knowledge pulled into 23 pages the whole team works from</li>
+          <li>Took over Microsoft Tunnel VPN cold: renewed certificates, traced an MTU issue and a licensing gap that were quietly breaking iOS authentication, and returned it working</li>
+          <li>Spent around 80 hours building a Wiki.js knowledge base, consolidating shared drives, stale documents, and tribal knowledge into 23 pages the whole team now works from</li>
           <li>Staged an NPS server with FSLogix as groundwork for MFA on the RDS gateway</li>
         </ul>
-        <p class="role-stack">
-          <b>Day-to-day, full stack:</b> purchasing decisions and stakeholder engagement · Active Directory ·
-          Microsoft 365, Intune &amp; Entra ID · an eight-server RDS farm · Palo Alto firewalls with SSL
-          inspection · Juniper switching · Ubiquiti wireless · CrowdStrike MDR · Veeam · eG Enterprise ·
-          phpIPAM, plus the application estate on top: FIPS, GeoMaster, ESRI, GitLab, Kypera, Shiny, and the
-          MSSQL/PostgreSQL databases behind them.
-        </p>
+        <p class="role-sub">Standing environment</p>
+        <ul class="role-bullets">
+          <li>Active Directory; Microsoft 365, Intune, and Entra ID</li>
+          <li>An eight-server RDS farm</li>
+          <li>Palo Alto firewalls with SSL inspection, Juniper switching, Ubiquiti wireless</li>
+          <li>CrowdStrike MDR, Veeam, eG Enterprise, phpIPAM</li>
+          <li>Application estate: FIPS, GeoMaster, ESRI, GitLab, Kypera, Shiny, and the MSSQL and PostgreSQL databases behind them</li>
+          <li>Purchasing decisions and stakeholder engagement</li>
+        </ul>
       </div>
 
       <div class="role">
@@ -184,9 +237,9 @@
           <span class="role-title">Service Desk Analyst (WWvP)</span>
           <span class="role-dates">Apr 2025 – Dec 2025 · 9 mos</span>
         </div>
-        <p class="role-meta"><b>Department of Health, Tasmania</b> · Contract · Launceston, Tasmania, Australia · Remote</p>
+        <p class="role-meta"><b>Department of Health, Tasmania</b> · Contract · Launceston, Tasmania · Remote</p>
         <p class="role-intro">
-          A between-jobs contract after redundancy: IT infrastructure and support management while the
+          A contract taken after redundancy: IT infrastructure and support management while the
           Timberlands Pacific role came together.
         </p>
       </div>
@@ -196,28 +249,23 @@
           <span class="role-title">Senior Service Desk Analyst (NV1)</span>
           <span class="role-dates">Apr 2022 – Apr 2025 · 3 yrs 1 mo</span>
         </div>
-        <p class="role-meta"><b>Telstra Health</b> · Full-time · Sydney, New South Wales, Australia · Remote</p>
+        <p class="role-meta"><b>Telstra Health</b> · Full-time · Sydney, New South Wales · Remote</p>
         <p class="role-intro">
-          Service desk analyst on the 1800RESPECT SDA under a new government-awarded contract, joining in
-          pre-production to onboard hundreds of specialist trauma counsellors against a four-week deadline,
-          working closely with DVConnect, Save the Children Australia, and Marninwarntikura Women's Resource
-          Centre throughout. The users are trauma counsellors supporting some of society's most vulnerable
-          people; many aren't technical, and the focus was patient, practical support that got them back to
+          Service desk analyst on the 1800RESPECT service delivery agreement under a new
+          government-awarded contract. Joined in pre-production to onboard hundreds of specialist trauma
+          counsellors against a four-week deadline, working closely with DVConnect, Save the Children
+          Australia, and Marninwarntikura Women's Resource Centre throughout. Many of the counsellors
+          were not technical, so support was kept patient and practical, aimed at getting them back to
           their callers quickly.
         </p>
-        <p class="role-sub">The role involved:</p>
+        <p class="role-sub">The role covered</p>
         <ul class="role-bullets">
           <li>Onboarding therapists alongside clinical leads, in person across Australia and over Teams</li>
-          <li>Hosting training sessions for colleagues and staff from other departments</li>
+          <li>Running training sessions for colleagues and staff from other departments</li>
           <li>Helping lay the foundations of the Jira ticketing system ahead of go-live</li>
-          <li>Enabling and supporting staff across Genesys, Acorn LMS, Salesforce, and Azure inside a strictly locked-down, ISM-compliant (March 2022) SOE</li>
-          <li>All hands on deck in an autonomous WFH environment, with every level of the business pulling together to land the contract</li>
+          <li>Supporting staff across Genesys, Acorn LMS, Salesforce, and Azure inside a locked-down, ISM-compliant (March 2022) standard operating environment</li>
+          <li>Assigning and administering National Cancer Screening Register service-desk tickets during quieter periods, including user administration through Active Directory</li>
         </ul>
-        <p class="role-intro">
-          Alongside 1800RESPECT, sat on the National Cancer Screening Register service desk in quieter
-          periods, mainly assigning tickets to clinical leads and user administration through Active
-          Directory.
-        </p>
       </div>
 
       <div class="role">
@@ -225,22 +273,22 @@
           <span class="role-title">Information Technology Specialist</span>
           <span class="role-dates">May 2021 – Feb 2022 · 10 mos</span>
         </div>
-        <p class="role-meta"><b>Bingo Australia</b> · Full-time · Sydney, New South Wales, Australia</p>
+        <p class="role-meta"><b>Bingo Australia</b> · Full-time · Sydney, New South Wales</p>
         <p class="role-intro">
-          Supported Bingo Australia's proprietary PlayMate bingo tablets and the Ubiquiti UniFi network and
-          firewall infrastructure behind them. A family-run business, so the role had no fixed edges:
-          highly technical work one day, hands-on operational work the next.
+          Supported Bingo Australia's proprietary PlayMate bingo tablets and the Ubiquiti UniFi network
+          and firewall infrastructure behind them. A family-run business, so the role had no fixed
+          edges: highly technical work one day, hands-on operational work the next.
         </p>
-        <p class="role-sub">Technical side:</p>
+        <p class="role-sub">Technical</p>
         <ul class="role-bullets">
-          <li>Supported the PlayMate tablet fleet end to end: provisioning, imaging, troubleshooting, and getting failed units back into circulation</li>
-          <li>Built improved SOE images for the tablets, cutting setup time and making the fleet more consistent and easier to support</li>
+          <li>Supported the PlayMate tablet fleet end to end: provisioning, imaging, troubleshooting, and returning failed units to circulation</li>
+          <li>Built improved SOE images for the tablets, cutting setup time and making the fleet more consistent to support</li>
           <li>Configured and maintained the UniFi network and firewall the devices depended on</li>
         </ul>
-        <p class="role-sub">Operational side:</p>
+        <p class="role-sub">Operational</p>
         <ul class="role-bullets">
           <li>Warehousing duties, including unloading cargo containers</li>
-          <li>As the business contracted and staff were let go, took on freight coordination, customer service, and sales alongside the technical work</li>
+          <li>As the business contracted, took on freight coordination, customer service, and sales alongside the technical work</li>
         </ul>
       </div>
 
@@ -249,16 +297,16 @@
           <span class="role-title">Vacation Rental Owner</span>
           <span class="role-dates">Jun 2016 – May 2019 · 3 yrs</span>
         </div>
-        <p class="role-meta"><b>Airbnb</b> · Part-time · Katoomba, New South Wales, Australia</p>
+        <p class="role-meta"><b>Airbnb</b> · Part-time · Katoomba, New South Wales</p>
         <p class="role-intro">
-          Ran an Airbnb out of my own home in Katoomba, the highest-rated listing in the area. Earned
-          Superhost status at the first eligible review cycle and held it continuously from then on, which
-          demands sustained 5-star ratings across every hospitality category, a near-perfect response rate,
-          and effectively zero cancellations.
+          Ran an Airbnb from my own home in Katoomba, the highest-rated listing in the area. Earned
+          Superhost status at the first eligible review cycle and held it continuously, which requires
+          sustained 5-star ratings across every hospitality category, a near-perfect response rate, and
+          effectively zero cancellations.
         </p>
         <ul class="role-bullets">
-          <li>Managed the full booking lifecycle: enquiries, pricing, calendar management, and liaising with guests domestically and from overseas</li>
-          <li>Welcomed guests from all over the world, often across language barriers and cultural differences, adapting hosting style to suit</li>
+          <li>Managed the full booking lifecycle: enquiries, pricing, calendar management, and guest liaison both domestically and overseas</li>
+          <li>Hosted guests from around the world, often across language and cultural differences</li>
           <li>Ran tours of the area, organised meals, and hosted from my own home</li>
         </ul>
       </div>
@@ -268,13 +316,13 @@
           <span class="role-title">System Engineer</span>
           <span class="role-dates">Nov 2012 – Jan 2014 · 1 yr 3 mos</span>
         </div>
-        <p class="role-meta"><b>iNova Pharmaceuticals</b> (A Valeant Company) · Full-time · Chatswood, New South Wales, Australia</p>
+        <p class="role-meta"><b>iNova Pharmaceuticals</b> (a Valeant company) · Full-time · Chatswood, New South Wales</p>
         <p class="role-intro">
           Client-facing and remote support covering 3,000+ users across Australasia, Singapore, and the
-          Philippines, in a local team of three across three domains and a mixed Exchange, Domino, and
-          SBS + Samba environment.
+          Philippines, in a local team of three spanning three domains and a mixed Exchange, Domino, and
+          SBS with Samba environment.
         </p>
-        <p class="role-sub">Day-to-day support and configuration across:</p>
+        <p class="role-sub">Support and configuration across</p>
         <ul class="role-bullets">
           <li>Active Directory, Exchange, and Windows Server 2003 through 2012</li>
           <li>Lotus Notes and Domino Administrator</li>
@@ -282,11 +330,11 @@
           <li>VMware vSphere and Citrix</li>
           <li>Tivoli, ShadowProtect, Altiris, SAP, BIMS, GL, Symantec Endpoint Protection, MessageLabs, and remote tooling (RDP, VNC)</li>
         </ul>
-        <p class="role-sub">Key responsibilities:</p>
+        <p class="role-sub">Key responsibilities</p>
         <ul class="role-bullets">
           <li>Introduced Symantec Endpoint Protection to iNova, then ran it ongoing: keeping endpoints current across Sydney and Singapore, managing renewals, and running proof-of-concept work directly with the licensor</li>
           <li>Deployed and maintained Symantec Mobile Management across the company's mobile fleet</li>
-          <li>Jointly owned the iNova SOE: building and testing Windows 7 and 8 images with compliance and cross-platform interoperability in mind, deployed via Altiris, PXE, and Symantec Ghost</li>
+          <li>Jointly owned the iNova SOE: building and testing Windows 7 and 8 images for compliance and cross-platform interoperability, deployed via Altiris, PXE, and Symantec Ghost</li>
         </ul>
       </div>
 
@@ -297,8 +345,8 @@
         </div>
         <p class="role-meta"><b>Various venues</b> · Australia</p>
         <p class="role-intro">
-          Before moving into IT, ran bars and clubs and worked venue doors, keeping bad people out and
-          everyone else safe.
+          Before moving into IT, ran bars and clubs and worked venue doors, keeping troublemakers out
+          and everyone else safe.
         </p>
         <ul class="role-bullets">
           <li>Managed bar operations and staff across multiple venues</li>
@@ -315,23 +363,43 @@
     <div class="skill-grid">
       <div class="skill-cat">
         <b>Systems &amp; Virtualisation</b>
-        <p>Windows Server (2003–2025) &amp; Linux (Arch, Ubuntu, Debian) administration, Active Directory, Microsoft 365/Intune/Entra ID, Proxmox VE &amp; Backup Server, VMware vSphere, Citrix, RDS farms, SCCM/SCOM</p>
+        <div class="tags">
+          <span>Windows Server 2003–2025</span><span>Linux (Arch, Ubuntu, Debian)</span>
+          <span>Active Directory</span><span>Microsoft 365</span><span>Intune</span><span>Entra ID</span>
+          <span>Proxmox VE</span><span>Proxmox Backup Server</span><span>VMware vSphere</span>
+          <span>Citrix</span><span>RDS farms</span><span>SCCM / SCOM</span>
+        </div>
       </div>
       <div class="skill-cat">
         <b>Networking &amp; Security</b>
-        <p>Palo Alto &amp; FortiGate firewalls with SSL inspection, Juniper switching, Ubiquiti wireless, CrowdStrike MDR, VPN/tunnel architecture (Microsoft Tunnel, Cloudflare, Xray/VLESS), Azure infrastructure fundamentals</p>
+        <div class="tags">
+          <span>Palo Alto</span><span>FortiGate</span><span>SSL inspection</span>
+          <span>Juniper switching</span><span>Ubiquiti wireless</span><span>CrowdStrike MDR</span>
+          <span>Microsoft Tunnel</span><span>Cloudflare Tunnel</span><span>Xray / VLESS</span>
+          <span>Azure fundamentals</span>
+        </div>
       </div>
       <div class="skill-cat">
         <b>Automation &amp; Scripting</b>
-        <p>Bash/shell as a daily driver, Python, growing depth in Rust, CLI tool design, workflow automation, Docker &amp; self-hosted service stacks</p>
+        <div class="tags">
+          <span>Bash / shell</span><span>Python</span><span>Rust</span><span>CLI tool design</span>
+          <span>Workflow automation</span><span>Docker</span><span>Self-hosted service stacks</span>
+        </div>
       </div>
       <div class="skill-cat">
         <b>Service Delivery &amp; Support</b>
-        <p>Service desk leadership under ISM-compliant SOEs, Jira/Genesys/Salesforce, Veeam &amp; Proxmox Backup, eG Enterprise &amp; Netdata monitoring, stakeholder engagement and purchasing</p>
+        <div class="tags">
+          <span>Service desk leadership</span><span>ISM-compliant SOEs</span><span>Jira</span>
+          <span>Genesys</span><span>Salesforce</span><span>Veeam</span><span>eG Enterprise</span>
+          <span>Netdata</span><span>Stakeholder engagement</span><span>Purchasing</span>
+        </div>
       </div>
       <div class="skill-cat">
         <b>Community &amp; Leadership</b>
-        <p>Founded and run several Discord communities totaling 80,000+ members, core developer &amp; moderator on a live SSH platform serving real concurrent users</p>
+        <div class="tags">
+          <span>Discord community building</span><span>80,000+ members</span>
+          <span>Open-source maintenance</span><span>Live platform moderation</span>
+        </div>
       </div>
     </div>
   </section>
@@ -343,37 +411,37 @@
 
       <div class="proj">
         <div class="proj-head"><span class="proj-name">Lateania</span><span class="proj-link"><a href="https://hardlygospel.github.io/lateania-guide/">guide ↗</a></span></div>
-        <p class="proj-desc">An 8,500+ room persistent fantasy MUD built inside late.sh: 17 classes, 100 character levels, a full gather-to-legendary crafting economy, taming and rideable mounts, and a live procedurally-rendered world map.</p>
+        <p class="proj-desc">A persistent fantasy MUD of over 8,500 rooms, built inside late.sh: 17 classes, 100 character levels, a crafting economy from raw gathering to legendary gear, animal taming and rideable mounts, and a live rendered world map.</p>
       </div>
 
       <div class="proj">
         <div class="proj-head"><span class="proj-name">Tony's SysKnife</span><span class="proj-link"><a href="https://github.com/hardlygospel/tonys-sysknife">repo ↗</a></span></div>
-        <p class="proj-desc">All-in-one sysadmin tool spanning 10 modules: Active Directory, Azure, live process/log monitoring in a btop-style dashboard, and HTML reporting. Cross-platform.</p>
+        <p class="proj-desc">A sysadmin toolkit of 10 modules: Active Directory, Azure, live process and log monitoring in a btop-style dashboard, and HTML reporting. Cross-platform.</p>
       </div>
 
       <div class="proj">
         <div class="proj-head"><span class="proj-name">WorkSafe AI</span><span class="proj-link"><a href="https://github.com/hardlygospel/worksafe-ai">repo ↗</a></span></div>
-        <p class="proj-desc">A private local AI assistant, 100% offline, no API keys, no data leaving the machine, powered by Ollama, cross-platform.</p>
+        <p class="proj-desc">A local assistant that runs fully offline on Ollama: no API keys, no data leaving the machine. Cross-platform.</p>
       </div>
 
       <div class="proj">
         <div class="proj-head"><span class="proj-name">Firewall Generator</span><span class="proj-link"><a href="https://hardlygospel.github.io/firewall-generator/">live ↗</a></span></div>
-        <p class="proj-desc">Instant Palo Alto and FortiGate CLI generation: address objects, rules, IPsec, troubleshooting. Entirely client-side, nothing leaves the browser.</p>
+        <p class="proj-desc">Palo Alto and FortiGate CLI generation in the browser: address objects, rules, IPsec, and troubleshooting output. Entirely client-side; nothing leaves the page.</p>
       </div>
 
       <div class="proj">
         <div class="proj-head"><span class="proj-name">Xray Reality Proxy &amp; Home Proxy Tunnel</span><span class="proj-link"><a href="https://github.com/hardlygospel/xray-reality-proxy">repo ↗</a></span></div>
-        <p class="proj-desc">VLESS + Reality proxy deployment, and a Cloudflare-tunneled reverse HTTPS proxy for browsing home infrastructure from anywhere: private, self-hosted, censorship-resistant.</p>
+        <p class="proj-desc">A VLESS and Reality proxy deployment, plus a Cloudflare-tunnelled reverse HTTPS proxy for reaching home infrastructure from anywhere. Private, self-hosted, and censorship-resistant.</p>
       </div>
 
       <div class="proj">
         <div class="proj-head"><span class="proj-name">BashQuest</span><span class="proj-link"><a href="https://github.com/hardlygospel/bashquest">repo ↗</a></span></div>
-        <p class="proj-desc">An interactive terminal game teaching Linux and Bash across 8 levels: tar, grep, awk, sed, networking, scripting, with lives, XP, and a leaderboard. Pure Bash.</p>
+        <p class="proj-desc">An interactive terminal game that teaches Linux and Bash across 8 levels: tar, grep, awk, sed, networking, and scripting, with lives, XP, and a leaderboard. Written in pure Bash.</p>
       </div>
 
       <div class="proj">
         <div class="proj-head"><span class="proj-name">Jellyfin Mediastack</span><span class="proj-link"><a href="https://github.com/hardlygospel/jellyfin-mediastack">repo ↗</a></span></div>
-        <p class="proj-desc">A complete self-hosted media automation stack: Radarr, Sonarr, Prowlarr, qBittorrent, and Jellyseerr, containerised and reproducible.</p>
+        <p class="proj-desc">A self-hosted media automation stack: Radarr, Sonarr, Prowlarr, qBittorrent, and Jellyseerr, containerised and reproducible.</p>
       </div>
 
       <div class="proj">
@@ -388,16 +456,16 @@
     <p class="sec-label">Community</p>
     <div class="community-grid">
       <div class="community-card">
-        <b><a href="https://latenight.gg">Home</a>, Founder</b>
-        <p>One of several international Discord communities I've founded, together totaling 80,000+ members. Home is run on plain common sense rather than heavy-handed moderation.</p>
+        <b><a href="https://latenight.gg">Home</a> · Founder</b>
+        <p>One of several international Discord communities I have founded, together more than 80,000 members. Home is run on plain common sense rather than heavy moderation.</p>
       </div>
       <div class="community-card">
-        <b>late.sh, Core Developer &amp; Moderator</b>
-        <p>A cozy SSH terminal clubhouse for developers: chat, lofi radio, and casual games, reachable with nothing but <code>ssh late.sh</code>. I build and maintain Lateania, its flagship door game.</p>
+        <b>late.sh · Core Developer &amp; Moderator</b>
+        <p>An SSH terminal clubhouse for developers: chat, lofi radio, and casual games, reachable with nothing but <code>ssh late.sh</code>. I build and maintain Lateania, its flagship game.</p>
       </div>
       <div class="community-card">
-        <b>Live Streaming, Content Creator</b>
-        <p>Successfully ran a live streaming channel on Twitch/YouTube alongside a full-time job, building and holding a live audience on top of the day job.</p>
+        <b>Live Streaming · Content Creator</b>
+        <p>Ran a live streaming channel on Twitch and YouTube alongside full-time work, building and holding a regular audience.</p>
       </div>
     </div>
   </section>
